@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Card Generator - Spread Joy & Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --christmas-red: #C41E3A;
+            --christmas-green: #165B33;
+            --christmas-gold: #FFD700;
+            --snow-white: #FFFAFA;
+            --dark-green: #0D4023;
+            --light-gold: #FFF8DC;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, var(--christmas-red) 0%, var(--dark-green) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Snowflakes */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 1;
+            color: white;
+            font-size: 1em;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--christmas-gold);
+            padding-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: var(--christmas-red);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: var(--christmas-green);
+            font-style: italic;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .editor-section, .preview-section {
+            background: var(--snow-white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: var(--christmas-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '★';
+            color: var(--christmas-gold);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1em;
+            color: var(--dark-green);
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--christmas-green);
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--christmas-red);
+            box-shadow: 0 0 10px rgba(196, 30, 58, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn-primary {
+            background: var(--christmas-red);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #A01729;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--christmas-green);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(22, 91, 51, 0.4);
+        }
+
+        .btn-gold {
+            background: var(--christmas-gold);
+            color: var(--dark-green);
+            flex: 1;
+        }
+
+        .btn-gold:hover {
+            background: #FFE55C;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Image Upload Section */
+        .upload-section {
+            border: 3px dashed var(--christmas-green);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-section:hover {
+            border-color: var(--christmas-red);
+            background: rgba(196, 30, 58, 0.05);
+        }
+
+        .upload-section.dragover {
+            background: rgba(22, 91, 51, 0.1);
+            border-color: var(--christmas-gold);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            color: var(--christmas-green);
+            margin-bottom: 10px;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .image-preview.show {
+            display: block;
+        }
+
+        /* Theme Selection */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .theme-option {
+            padding: 15px;
+            border: 3px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .theme-option:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-option.selected {
+            border-color: var(--christmas-gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .theme-snowy { background: linear-gradient(135deg, #E0F2F7 0%, #B3E5FC 100%); }
+        .theme-classic { background: linear-gradient(135deg, #C41E3A 0%, #165B33 100%); color: white; }
+        .theme-gold { background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); }
+        .theme-night { background: linear-gradient(135deg, #1A237E 0%, #0D47A1 100%); color: white; }
+        .theme-warm { background: linear-gradient(135deg, #FF6B6B 0%, #FFA500 100%); }
+        .theme-elegant { background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%); color: white; }
+
+        /* Card Orientation */
+        .orientation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .orientation-option {
+            padding: 15px;
+            border: 3px solid var(--christmas-green);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .orientation-option:hover {
+            background: var(--light-gold);
+        }
+
+        .orientation-option.selected {
+            background: var(--christmas-green);
+            color: white;
+        }
+
+        /* Preview Card */
+        #cardPreview {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #C41E3A 0%, #165B33 100%);
+        }
+
+        #cardPreview.square {
+            aspect-ratio: 1/1;
+        }
+
+        #cardPreview.story {
+            aspect-ratio: 9/16;
+        }
+
+        .card-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .card-message {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        .card-name {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .card-from {
+            font-size: 1.2em;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        /* Filter Options */
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .filter-option {
+            padding: 10px;
+            border: 2px solid var(--christmas-green);
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .filter-option:hover {
+            background: var(--light-gold);
+        }
+
+        .filter-option.selected {
+            background: var(--christmas-green);
+            color: white;
+        }
+
+        /* Loading State */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--christmas-red);
+            font-size: 1.2em;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid var(--light-gold);
+            border-top: 4px solid var(--christmas-red);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 3px solid var(--christmas-gold);
+            color: var(--dark-green);
+        }
+
+        .footer-message {
+            font-size: 1.3em;
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--christmas-red);
+        }
+
+        .footer-credit {
+            font-size: 1em;
+            color: var(--christmas-green);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .theme-grid,
+            .orientation-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card-message {
+                font-size: 1.3em;
+            }
+
+            .card-name {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .theme-grid,
+            .orientation-grid,
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .card-message {
+                font-size: 1.1em;
+            }
+
+            .card-name {
+                font-size: 1.5em;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: var(--christmas-green);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowflakes Animation -->
+    <div id="snowflakes"></div>
+
+    <div class="container">
+        <header>
+            <h1>Christmas Card Generator</h1>
+            <p class="subtitle">Create Beautiful Cards to Share the Joy of Christmas</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Editor Section -->
+            <div class="editor-section">
+                <h2 class="section-title">Design Your Card</h2>
+
+                <!-- Recipient Name -->
+                <div class="form-group">
+                    <label for="recipientName">Recipient's Name</label>
+                    <input type="text" id="recipientName" placeholder="Enter name..." maxlength="50">
+                </div>
+
+                <!-- Card Orientation -->
+                <div class="form-group">
+                    <label>Card Format</label>
+                    <div class="orientation-grid">
+                        <div class="orientation-option selected" data-orientation="rectangle">
+                            Rectangle
+                        </div>
+                        <div class="orientation-option" data-orientation="square">
+                            Square
+                        </div>
+                        <div class="orientation-option" data-orientation="story">
+                            Story
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theme Selection -->
+                <div class="form-group">
+                    <label>Choose Theme</label>
+                    <div class="theme-grid">
+                        <div class="theme-option theme-snowy" data-theme="snowy">Snowy</div>
+                        <div class="theme-option theme-classic selected" data-theme="classic">Classic</div>
+                        <div class="theme-option theme-gold" data-theme="gold">Golden</div>
+                        <div class="theme-option theme-night" data-theme="night">Starry Night</div>
+                        <div class="theme-option theme-warm" data-theme="warm">Warm</div>
+                        <div class="theme-option theme-elegant" data-theme="elegant">Elegant</div>
+                    </div>
+                </div>
+
+                <!-- Message Selection -->
+                <div class="form-group">
+                    <label for="messageSelect">Christmas Message</label>
+                    <select id="messageSelect">
+                        <option value="random">Random Message</option>
+                        <option value="custom">Write Your Own</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="customMessageGroup" style="display: none;">
+                    <label for="customMessage">Your Message</label>
+                    <textarea id="customMessage" placeholder="Write your heartfelt Christmas message..."></textarea>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label>Add Photo (Optional)</label>
+                    <div class="upload-section" id="uploadSection">
+                        <div class="upload-icon">📷</div>
+                        <p>Click to upload or drag & drop</p>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 5px;">Camera or Gallery</p>
+                        <input type="file" id="fileInput" accept="image/*" capture="environment">
+                        <img id="imagePreview" class="image-preview" alt="Preview">
+                    </div>
+                </div>
+
+                <!-- Image Filters -->
+                <div class="form-group" id="filterGroup" style="display: none;">
+                    <label>Photo Effect</label>
+                    <div class="filter-grid">
+                        <div class="filter-option selected" data-filter="none">Original</div>
+                        <div class="filter-option" data-filter="warm">Warm Glow</div>
+                        <div class="filter-option" data-filter="vintage">Vintage</div>
+                        <div class="filter-option" data-filter="snowy">Snowy</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button class="btn-gold" id="surpriseBtn">Surprise Me!</button>
+                    <button class="btn-secondary" id="clearBtn">Clear All</button>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <h2 class="section-title">Live Preview</h2>
+                
+                <div id="cardPreview">
+                    <img id="cardImage" class="card-image" style="display: none;">
+                    <div class="card-content">
+                        <div class="card-message" id="previewMessage">
+                            Wishing you a Merry Christmas filled with love, joy, and wonderful memories!
+                        </div>
+                        <div class="card-name" id="previewName">Your Loved One</div>
+                        <div class="card-from">With Love</div>
+                    </div>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Generating your beautiful card...</p>
+                </div>
+
+                <div class="button-group" style="margin-top: 20px;">
+                    <button class="btn-primary" id="downloadBtn">Download Card</button>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    Card downloaded successfully! Share the Christmas joy!
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="footer-message">The season of Christmas is for love and sharing</p>
+            <p class="footer-credit">Created by David Briggs</p>
+        </footer>
+    </div>
+
+    <!-- HTML2Canvas Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        // Christmas Messages Pool
+        const christmasMessages = [
+            "Wishing you a Merry Christmas filled with love, joy, and wonderful memories!",
+            "May your Christmas sparkle with moments of love, laughter and goodwill!",
+            "Sending you warm wishes for a holiday season filled with peace and happiness!",
+            "May the magic of Christmas fill your heart with joy and wonder!",
+            "Wishing you all the blessings of the beautiful Christmas season!",
+            "May your home be filled with the joy of the Christmas season!",
+            "Sending you love, peace, and joy this Christmas and always!",
+            "May the spirit of Christmas bring you peace, the gladness of Christmas give you hope!",
+            "Wishing you a season of blessings from heaven above!",
+            "May your Christmas be wrapped in happiness and tied with love!",
+            "Sending you warm hugs and holiday cheer this Christmas!",
+            "May the wonder of Christmas stay with you throughout the coming year!",
+            "Wishing you the gift of faith, the blessing of hope, and the peace of His love!",
+            "May your heart and home be filled with all the joys the festive season brings!",
+            "Sending you Christmas wishes filled with love and good cheer!",
+            "May the beauty of the season fill your heart with joy!",
+            "Wishing you a magical Christmas surrounded by those you love!",
+            "May your days be merry and bright, and may all your Christmases be white!",
+            "Sending you peace, love, and joy this Christmas season!",
+            "May the spirit of Christmas be with you throughout the new year!"
+        ];
+
+        // Theme Backgrounds
+        const themeBackgrounds = {
+            snowy: 'linear-gradient(135deg, #E0F2F7 0%, #B3E5FC 100%)',
+            classic: 'linear-gradient(135deg, #C41E3A 0%, #165B33 100%)',
+            gold: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
+            night: 'linear-gradient(135deg, #1A237E 0%, #0D47A1 100%)',
+            warm: 'linear-gradient(135deg, #FF6B6B 0%, #FFA500 100%)',
+            elegant: 'linear-gradient(135deg, #2C3E50 0%, #34495E 100%)'
+        };
+
+        // State Management
+        let currentTheme = 'classic';
+        let currentOrientation = 'rectangle';
+        let currentFilter = 'none';
+        let uploadedImage = null;
+
+        // DOM Elements
+        const recipientNameInput = document.getElementById('recipientName');
+        const messageSelect = document.getElementById('messageSelect');
+        const customMessageGroup = document.getElementById('customMessageGroup');
+        const customMessage = document.getElementById('customMessage');
+        const uploadSection = document.getElementById('uploadSection');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const filterGroup = document.getElementById('filterGroup');
+        const cardPreview = document.getElementById('cardPreview');
+        const cardImage = document.getElementById('cardImage');
+        const previewMessage = document.getElementById('previewMessage');
+        const previewName = document.getElementById('previewName');
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const loading = document.getElementById('loading');
+        const successMessage = document.getElementById('successMessage');
+
+        // Initialize Snowflakes
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // Event Listeners
+        recipientNameInput.addEventListener('input', updatePreview);
+        
+        messageSelect.addEventListener('change', function() {
+            if (this.value === 'custom') {
+                customMessageGroup.style.display = 'block';
+                customMessage.addEventListener('input', updatePreview);
+            } else {
+                customMessageGroup.style.display = 'none';
+                updatePreview();
+            }
+        });
+
+        // Theme Selection
+        document.querySelectorAll('.theme-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                currentTheme = this.dataset.theme;
+                updatePreview();
+            });
+        });
+
+        // Orientation Selection
+        document.querySelectorAll('.orientation-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.orientation-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                currentOrientation = this.dataset.orientation;
+                cardPreview.className = currentOrientation;
+                updatePreview();
+            });
+        });
+
+        // Filter Selection
+        document.querySelectorAll('.filter-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.filter-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                currentFilter = this.dataset.filter;
+                applyFilter();
+            });
+        });
+
+        // Image Upload
+        uploadSection.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImage = event.target.result;
+                    imagePreview.src = uploadedImage;
+                    imagePreview.classList.add('show');
+                    filterGroup.style.display = 'block';
+                    updatePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Drag and Drop
+        uploadSection.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadSection.classList.add('dragover');
+        });
+
+        uploadSection.addEventListener('dragleave', () => {
+            uploadSection.classList.remove('dragover');
+        });
+
+        uploadSection.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadSection.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImage = event.target.result;
+                    imagePreview.src = uploadedImage;
+                    imagePreview.classList.add('show');
+                    filterGroup.style.display = 'block';
+                    updatePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Surprise Me Button
+        surpriseBtn.addEventListener('click', function() {
+            // Random theme
+            const themes = ['snowy', 'classic', 'gold', 'night', 'warm', 'elegant'];
+            const randomTheme = themes[Math.floor(Math.random() * themes.length)];
+            document.querySelector(`.theme-option[data-theme="${randomTheme}"]`).click();
+
+            // Random message
+            const randomMessage = christmasMessages[Math.floor(Math.random() * christmasMessages.length)];
+            previewMessage.textContent = randomMessage;
+
+            // Random orientation
+            const orientations = ['rectangle', 'square', 'story'];
+            const randomOrientation = orientations[Math.floor(Math.random() * orientations.length)];
+            document.querySelector(`.orientation-option[data-orientation="${randomOrientation}"]`).click();
+
+            updatePreview();
+        });
+
+        // Clear All Button
+        clearBtn.addEventListener('click', function() {
+            recipientNameInput.value = '';
+            messageSelect.value = 'random';
+            customMessageGroup.style.display = 'none';
+            customMessage.value = '';
+            fileInput.value = '';
+            imagePreview.classList.remove('show');
+            uploadedImage = null;
+            filterGroup.style.display = 'none';
+            currentFilter = 'none';
+            document.querySelector('.filter-option[data-filter="none"]').click();
+            document.querySelector('.theme-option[data-theme="classic"]').click();
+            document.querySelector('.orientation-option[data-orientation="rectangle"]').click();
+            updatePreview();
+        });
+
+        // Update Preview
+        function updatePreview() {
+            // Update name
+            const name = recipientNameInput.value.trim() || 'Your Loved One';
+            previewName.textContent = name;
+
+            // Update message
+            if (messageSelect.value === 'custom' && customMessage.value.trim()) {
+                previewMessage.textContent = customMessage.value.trim();
+            } else if (messageSelect.value === 'random') {
+                const randomMessage = christmasMessages[Math.floor(Math.random() * christmasMessages.length)];
+                previewMessage.textContent = randomMessage;
+            }
+
+            // Update theme
+            cardPreview.style.background = themeBackgrounds[currentTheme];
+
+            // Update image
+            if (uploadedImage) {
+                cardImage.src = uploadedImage;
+                cardImage.style.display = 'block';
+                applyFilter();
+            } else {
+                cardImage.style.display = 'none';
+            }
+        }
+
+        // Apply Filter
+        function applyFilter() {
+            if (!uploadedImage) return;
+
+            const filters = {
+                none: 'none',
+                warm: 'sepia(30%) saturate(150%) brightness(110%)',
+                vintage: 'sepia(50%) contrast(120%) brightness(90%)',
+                snowy: 'brightness(120%) contrast(90%) blur(0.5px)'
+            };
+
+            cardImage.style.filter = filters[currentFilter];
+        }
+
+        // Download Card
+        downloadBtn.addEventListener('click', async function() {
+           loading.classList.add('show');
+          successMessage.classList.remove('show');
+
+            try {
+                // Wait a bit for any animations to complete
+                await new Promise(resolve => setTimeout(resolve, 300));
+
+                const canvas = await html2canvas(cardPreview, {
+                    scale: 3,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: null,
+                    logging: false,
+                    width: cardPreview.offsetWidth,
+                    height: cardPreview.offsetHeight
+                });
+
+                // Convert canvas to blob
+                canvas.toBlob(function(blob) {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    const recipientName = recipientNameInput.value.trim() || 'loved-one';
+                    const fileName = `christmas-card-${recipientName.replace(/\s+/g, '-').toLowerCase()}.png`;
+                    
+                    link.href = url;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+
+                    loading.classList.remove('show');
+                    successMessage.classList.add('show');
+
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                    }, 4000);
+                }, 'image/png', 1.0);
+
+            } catch (error) {
+                console.error('Error generating card:', error);
+                loading.classList.remove('show');
+                alert('Oops! There was an error creating your card. Please try again.');
+            }
+        });
+
+        // Initialize
+        createSnowflakes();
+        updatePreview();
+
+        // Add some sparkle to the page
+        setInterval(() => {
+            const sparkles = document.querySelectorAll('.snowflake');
+            const randomSparkle = sparkles[Math.floor(Math.random() * sparkles.length)];
+            if (randomSparkle) {
+                randomSparkle.style.color = Math.random() > 0.5 ? '#FFD700' : 'white';
+            }
+        }, 2000);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + Enter to download
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                downloadBtn.click();
+            }
+            // Ctrl/Cmd + R to randomize
+            if ((e.ctrlKey || e.metaKey) && e.key === 'r') {
+                e.preventDefault();
+                surpriseBtn.click();
+            }
+        });
+
+        // Auto-save to localStorage (optional feature)
+        function autoSave() {
+            const cardData = {
+                recipientName: recipientNameInput.value,
+                message: messageSelect.value === 'custom' ? customMessage.value : 'random',
+                theme: currentTheme,
+                orientation: currentOrientation,
+                filter: currentFilter
+            };
+            localStorage.setItem('lastChristmasCard', JSON.stringify(cardData));
+        }
+
+        // Load last card (optional)
+        function loadLastCard() {
+            const savedCard = localStorage.getItem('lastChristmasCard');
+            if (savedCard) {
+                try {
+                    const cardData = JSON.parse(savedCard);
+                    recipientNameInput.value = cardData.recipientName || '';
+                    
+                    if (cardData.message !== 'random') {
+                        messageSelect.value = 'custom';
+                        customMessageGroup.style.display = 'block';
+                        customMessage.value = cardData.message;
+                    }
+                    
+                    document.querySelector(`.theme-option[data-theme="${cardData.theme}"]`)?.click();
+                    document.querySelector(`.orientation-option[data-orientation="${cardData.orientation}"]`)?.click();
+                    
+                    updatePreview();
+                } catch (e) {
+                    console.log('Could not load previous card');
+                }
+            }
+        }
+
+        // Auto-save on changes
+        recipientNameInput.addEventListener('input', autoSave);
+        customMessage.addEventListener('input', autoSave);
+
+        // Uncomment the line below if you want to auto-load the last card
+        // loadLastCard();
+
+        // Mobile optimization - prevent zoom on input focus
+        if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+            document.querySelectorAll('input, textarea, select').forEach(element => {
+                element.addEventListener('focus', function() {
+                    this.style.fontSize = '16px';
+                });
+            });
+        }
+
+        // Add touch feedback for mobile
+        if ('ontouchstart' in window) {
+            document.querySelectorAll('button, .theme-option, .orientation-option, .filter-option').forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                element.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        }
+
+        // Image compression for large uploads
+        function compressImage(file, maxWidth = 1920, maxHeight = 1920, quality = 0.85) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        // Calculate new dimensions
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height *= maxWidth / width;
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width *= maxHeight / height;
+                                height = maxHeight;
+                            }
+                        }
+
+                        // Create canvas and compress
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        canvas.toBlob((blob) => {
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        }, 'image/jpeg', quality);
+                    };
+                    img.onerror = reject;
+                };
+                reader.onerror = reject;
+            });
+        }
+
+        // Enhanced file input with compression
+        fileInput.addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                try {
+                    // Show loading
+                    uploadSection.style.opacity = '0.5';
+                    
+                    let imageData;
+                    if (file.size > 1024 * 1024) { // If larger than 1MB, compress
+                        imageData = await compressImage(file);
+                    } else {
+                        const reader = new FileReader();
+                        imageData = await new Promise((resolve) => {
+                            reader.onload = (event) => resolve(event.target.result);
+                            reader.readAsDataURL(file);
+                        });
+                    }
+
+                    uploadedImage = imageData;
+                    imagePreview.src = uploadedImage;
+                    imagePreview.classList.add('show');
+                    filterGroup.style.display = 'block';
+                    uploadSection.style.opacity = '1';
+                    updatePreview();
+                } catch (error) {
+                    console.error('Error processing image:', error);
+                    uploadSection.style.opacity = '1';
+                    alert('Error processing image. Please try another photo.');
+                }
+            }
+        });
+
+        // Add animation to card preview on changes
+        function animateCardUpdate() {
+            cardPreview.style.transition = 'transform 0.3s ease';
+            cardPreview.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                cardPreview.style.transform = 'scale(1)';
+            }, 300);
+        }
+
+        // Enhance theme changes with animation
+        document.querySelectorAll('.theme-option').forEach(option => {
+            option.addEventListener('click', function() {
+                animateCardUpdate();
+            });
+        });
+
+        // Text size adjustment based on content length
+        function adjustTextSize() {
+            const messageLength = previewMessage.textContent.length;
+            const nameLength = previewName.textContent.length;
+
+            // Adjust message size
+            if (messageLength > 100) {
+                previewMessage.style.fontSize = '1.3em';
+            } else if (messageLength > 150) {
+                previewMessage.style.fontSize = '1.1em';
+            } else {
+                previewMessage.style.fontSize = '1.8em';
+            }
+
+            // Adjust name size
+            if (nameLength > 20) {
+                previewName.style.fontSize = '1.8em';
+            } else if (nameLength > 30) {
+                previewName.style.fontSize = '1.5em';
+            } else {
+                previewName.style.fontSize = '2.5em';
+            }
+        }
+
+        // Update the updatePreview function to include text adjustment
+        const originalUpdatePreview = updatePreview;
+        updatePreview = function() {
+            originalUpdatePreview();
+            adjustTextSize();
+        };
+
+        // Share functionality (if Web Share API is available)
+        if (navigator.share) {
+            const shareBtn = document.createElement('button');
+            shareBtn.className = 'btn-gold';
+            shareBtn.textContent = 'Share Card';
+            shareBtn.style.marginTop = '10px';
+            shareBtn.addEventListener('click', async function() {
+                try {
+                    const canvas = await html2canvas(cardPreview, {
+                        scale: 2,
+                        useCORS: true,
+                        allowTaint: true,
+                        backgroundColor: null
+                    });
+
+                    canvas.toBlob(async function(blob) {
+                        const file = new File([blob], 'christmas-card.png', { type: 'image/png' });
+                        
+                        try {
+                            await navigator.share({
+                                title: 'Christmas Card',
+                                text: 'Merry Christmas! 🎄',
+                                files: [file]
+                            });
+                        } catch (err) {
+                            if (err.name !== 'AbortError') {
+                                console.log('Error sharing:', err);
+                            }
+                        }
+                    });
+                } catch (error) {
+                    console.error('Error creating shareable card:', error);
+                }
+            });
+
+            // Insert share button after download button
+            downloadBtn.parentElement.appendChild(shareBtn);
+        }
+
+        // Accessibility improvements
+        document.querySelectorAll('button, .theme-option, .orientation-option, .filter-option').forEach(element => {
+            if (!element.hasAttribute('aria-label')) {
+                element.setAttribute('role', 'button');
+                element.setAttribute('tabindex', '0');
+            }
+        });
+
+        // Add keyboard navigation for options
+        document.querySelectorAll('.theme-option, .orientation-option, .filter-option').forEach(element => {
+            element.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+
+        // Performance optimization - debounce preview updates
+        let updateTimeout;
+        function debouncedUpdate() {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+
+        recipientNameInput.addEventListener('input', debouncedUpdate);
+        customMessage.addEventListener('input', debouncedUpdate);
+
+        // Add festive cursor trail effect (subtle)
+        let lastCursorTime = 0;
+        document.addEventListener('mousemove', function(e) {
+            const now = Date.now();
+            if (now - lastCursorTime > 100) { // Throttle
+                lastCursorTime = now;
+                
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.color = '#FFD700';
+                sparkle.style.fontSize = '10px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '9999';
+                sparkle.textContent = '✨';
+                sparkle.style.opacity = '0.7';
+                sparkle.style.animation = 'fadeOut 1s ease-out';
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        });
+
+        // Add fadeOut animation for cursor trail
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: translateY(-20px) scale(0.5);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        console.log('🎄 Christmas Card Generator loaded successfully!');
+        console.log('✨ Keyboard shortcuts:');
+        console.log('   Ctrl/Cmd + Enter: Download card');
+        console.log('   Ctrl/Cmd + R: Surprise me!');
+    </script>
+</body>
+</html>
